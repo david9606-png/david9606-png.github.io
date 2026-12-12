@@ -1,11 +1,61 @@
 /* 현대냉동탑차수리 — 최소 스크립트
-   1) 스크롤 등장  2) 작업 사진 크게 보기  3) 연도 표시 */
+   1) 스크롤 등장  2) 작업 사진 크게 보기  3) 연도 표시  4) 주소 복사 */
 (function () {
   'use strict';
 
   /* 연도 */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* 주소 복사 */
+  var copyBtns = document.querySelectorAll('[data-copy]');
+  if (copyBtns.length) {
+    var copyFallback = function (btn, text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    };
+
+    var showCopied = function (btn) {
+      var label = btn.querySelector('.copy-label');
+      if (!label || btn.dataset.copied === 'on') return;
+      var original = label.textContent;
+      btn.dataset.copied = 'on';
+      label.textContent = '복사됨';
+      btn.classList.add('is-copied');
+      setTimeout(function () {
+        label.textContent = original;
+        btn.classList.remove('is-copied');
+        delete btn.dataset.copied;
+      }, 1800);
+    };
+
+    Array.prototype.forEach.call(copyBtns, function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy') || '';
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showCopied(btn);
+          }, function () {
+            copyFallback(btn, text);
+            showCopied(btn);
+          });
+        } else {
+          copyFallback(btn, text);
+          showCopied(btn);
+        }
+      });
+    });
+  }
 
   /* 스크롤 등장 (지원하지 않거나 스크립트가 없으면 그냥 보임) */
   var items = document.querySelectorAll('[data-reveal]');

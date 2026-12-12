@@ -47,7 +47,7 @@ body {
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  padding-bottom: calc(134px + env(safe-area-inset-bottom));
 }
 
 img { max-width: 100%; }
@@ -625,6 +625,43 @@ h1, h2, h3 {
   gap: 10px;
   margin-top: 20px;
 }
+.visit-actions .btn-call { flex: 1 1 190px; }
+.map-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex: 1 1 100%;
+}
+.btn-map {
+  padding: 13px 8px;
+  font-size: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.btn-map:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  transform: translateY(-1px);
+}
+.btn-copy {
+  flex: 0 0 auto;
+  padding: 11px 16px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px dashed rgba(19, 23, 25, 0.26);
+  cursor: pointer;
+}
+.btn-copy svg { width: 16px; height: 16px; }
+.btn-copy:hover { border-color: var(--accent); color: var(--accent-dark); }
+.btn-copy.is-copied {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
 .visit-note {
   margin: 14px 0 0;
   font-size: 12.8px;
@@ -859,20 +896,16 @@ h1, h2, h3 {
 .mb-call { background: var(--accent); }
 .mb-map { background: rgba(255, 255, 255, 0.11); }
 
-/* Netlify 'Powered by Netlify' 배지(무료 플랜, 하단 우측 고정 197×64px)가
-   하단 바의 길찾기 버튼을 덮지 않도록 오른쪽에 자리를 비워 둔다. */
-.mobile-bar { padding-right: 204px; }
-.mobile-bar a { gap: 5px; font-size: 14px; }
-
-/* 좁은 화면: 아이콘을 빼서 글자만 남긴다 */
-@media (max-width: 379px) {
-  .mobile-bar svg { display: none; }
+/* Netlify 무료 플랜의 'Powered by Netlify' 배지(화면 하단 고정, 188×64 / 실제 알약 172×48)가
+   하단 바의 버튼을 덮지 않도록, 버튼 줄은 화면 폭을 그대로 쓰고 배지 자리는 바 아래쪽에 비워 둔다. */
+.mobile-bar {
+  padding-right: 10px;
+  padding-bottom: calc(68px + env(safe-area-inset-bottom));
 }
+.mobile-bar a { gap: 6px; }
 
-/* 아주 좁은 화면(≤359px): 배지 아래쪽에 버튼이 걸리므로 버튼 줄을 배지 위로 올린다 */
 @media (max-width: 359px) {
-  .mobile-bar { padding-right: 10px; padding-bottom: 74px; }
-  .mobile-bar a { height: 42px; font-size: 13.5px; }
+  .mobile-bar a { font-size: 13.5px; }
 }
 
 /* ---------- 라이트박스 ---------- */
@@ -954,7 +987,7 @@ h1, h2, h3 {
 
 @media (min-width: 900px) {
   body { padding-bottom: 0; }
-  .mobile-bar { display: none; padding-right: 10px; }
+  .mobile-bar { display: none; }
 
   .header-inner { min-height: 74px; }
   .nav { display: flex; margin-left: auto; }

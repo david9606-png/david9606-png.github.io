@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 네이버 서치어드바이저·검색 로봇 모두 허용
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://david9606-png.github.io/sitemap.xml

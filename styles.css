@@ -861,12 +861,18 @@ h1, h2, h3 {
 
 /* Netlify 'Powered by Netlify' 배지(무료 플랜, 하단 우측 고정 197×64px)가
    하단 바의 길찾기 버튼을 덮지 않도록 오른쪽에 자리를 비워 둔다. */
-.mobile-bar { padding-right: 196px; }
+.mobile-bar { padding-right: 204px; }
+.mobile-bar a { gap: 5px; font-size: 14px; }
 
-/* 아주 좁은 화면(≤359px)에서는 배지 폭에 맞춰 여백을 줄인다 */
+/* 좁은 화면: 아이콘을 빼서 글자만 남긴다 */
+@media (max-width: 379px) {
+  .mobile-bar svg { display: none; }
+}
+
+/* 아주 좁은 화면(≤359px): 배지 아래쪽에 버튼이 걸리므로 버튼 줄을 배지 위로 올린다 */
 @media (max-width: 359px) {
-  .mobile-bar { padding-right: 150px; gap: 6px; }
-  .mobile-bar a { font-size: 13px; }
+  .mobile-bar { padding-right: 10px; padding-bottom: 74px; }
+  .mobile-bar a { height: 42px; font-size: 13.5px; }
 }
 
 /* ---------- 라이트박스 ---------- */

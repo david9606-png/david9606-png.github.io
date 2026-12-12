@@ -899,10 +899,8 @@ h1, h2, h3 {
 /* Netlify 무료 플랜의 'Powered by Netlify' 배지(화면 하단 고정, 188×64 / 실제 알약 172×48)가
    하단 바의 버튼을 덮지 않도록, 버튼 줄은 화면 폭을 그대로 쓰고 배지 자리는 바 아래쪽에 비워 둔다. */
 .mobile-bar {
-  padding-right: 10px;
   padding-bottom: calc(68px + env(safe-area-inset-bottom));
 }
-.mobile-bar a { gap: 6px; }
 
 @media (max-width: 359px) {
   .mobile-bar a { font-size: 13.5px; }

@@ -5,4 +5,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://david9606-png.github.io/sitemap.xml
+Sitemap: https://hyundai-cooltop.netlify.app/sitemap.xml

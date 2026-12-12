@@ -1038,7 +1038,8 @@ h1, h2, h3 {
     gap: 40px;
   }
 
-  .site-footer { padding: 64px 0 32px; }
+  /* Netlify 배지가 화면 오른쪽 아래에 떠 있어도 푸터 마지막 줄을 가리지 않도록 아래 여백을 둔다 */
+  .site-footer { padding: 64px 0 88px; }
   .footer-grid { grid-template-columns: 1.3fr 1fr 0.9fr; gap: 40px; }
   .footer-channels { grid-column: auto; grid-template-columns: 1fr; }
   .footer-bottom {

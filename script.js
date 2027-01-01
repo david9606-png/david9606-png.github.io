@@ -1,5 +1,5 @@
 /* 현대냉동탑차수리 — 최소 스크립트
-   1) 스크롤 등장  2) 작업 사진 크게 보기  3) 연도 표시  4) 주소 복사 */
+   1) 스크롤 등장  2) 작업 사진 크게 보기  3) 연도 표시  4) 주소 복사  5) 전화 버튼 클릭 추적(GA4) */
 (function () {
   'use strict';
 
@@ -96,4 +96,15 @@
       lbImg.removeAttribute('src');
     });
   }
+
+  /* 전화 버튼 클릭 추적 (GA4 이벤트 phone_call_click) — 페이지 어느 tel: 링크를 눌러도 전송 */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (el) {
+    el.addEventListener('click', function () {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'phone_call_click', {
+        link_url: el.getAttribute('href'),
+        link_text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 50)
+      });
+    });
+  });
 })();
